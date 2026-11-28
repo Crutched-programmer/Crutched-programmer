@@ -1,5 +1,4 @@
-<p align="center">  <img width="720" height="128" alt="led-1791739383619" src="https://github.com/user-attachments/assets/a0cfc836-65d2-44d9-982b-1701a8af284b" />
-</p>
+<img width="2266" height="288" alt="sashant-sankar-banner" src="https://github.com/user-attachments/assets/05648f0f-98db-4a10-87f8-baa303b59990" />
 
 <h1 align='center'><a href="https://crutched-programmer.github.io/Crutched-programmer/">Greetings..I'm Crutched_programmer#9040</a></h1>                                                          
                                                                                                                   
