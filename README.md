@@ -6,7 +6,8 @@
 <h3 align='center'>I am a grade 11 CBSE student in Chennai, India.<br> 
 AI    •    Music    •    Arduino    •    self-hosting</h3>
 
-<img width="2266" height="288" alt="sashant-sankar-banner" src="https://github.com/user-attachments/assets/77faa4c8-4611-412a-ad7f-3512861b3b1b" />
+<img width="2266" height="288" alt="led-banner" src="https://github.com/user-attachments/assets/b271670b-1953-4f22-9fd3-ccea4e569481" />
+
 
 <h2 align='center'>••••Check out my projects👇••••</h2>
 
