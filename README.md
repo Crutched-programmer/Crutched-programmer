@@ -1,11 +1,12 @@
+
 <img width="2266" height="288" alt="sashant-sankar-banner" src="https://github.com/user-attachments/assets/05648f0f-98db-4a10-87f8-baa303b59990" />
 
 <h1 align='center'><a href="https://crutched-programmer.github.io/Crutched-programmer/">Greetings..I'm Crutched_programmer#9040</a></h1>                                                          
                                                                                                                   
 <h3 align='center'>I am a grade 11 CBSE student in Chennai, India.<br> 
 AI    •    Music    •    Arduino    •    self-hosting</h3>
-<img width="1084" height="63" alt="psd-dude-scrolling-text" src="https://github.com/user-attachments/assets/e133c977-9d80-4aaa-8240-93a46c26a17d" />
 
+<img width="2266" height="288" alt="sashant-sankar-banner" src="https://github.com/user-attachments/assets/77faa4c8-4611-412a-ad7f-3512861b3b1b" />
 
 <h2 align='center'>••••Check out my projects👇••••</h2>
 
