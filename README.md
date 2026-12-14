@@ -7,7 +7,7 @@
 <h3 align='center'>I am a grade 11 CBSE student in Chennai, India.<br> 
 AI    •    Music    •    Arduino    •    self-hosting</h3>
 
-<img width="2266" height="288" alt="tweenframe-com__scrolling-text" src="https://github.com/user-attachments/assets/9247ec29-b09f-4404-a5d7-7327eac5dc10" />
+<img width="2266" height="59" alt="tweenframe-com__scrolling-text" src="https://github.com/user-attachments/assets/9247ec29-b09f-4404-a5d7-7327eac5dc10" />
 
 
 <h2 align='center'>••••Check out my projects👇••••</h2>
