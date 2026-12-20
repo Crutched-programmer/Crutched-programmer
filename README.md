@@ -1,3 +1,5 @@
+<img width="2266" height="288" alt="Sashant-Sankar (2)" src="https://github.com/user-attachments/assets/fa4c25ab-ca69-4487-a4bb-d96e51761a08" />
+
 <img width="2266" height="288" alt="ascii-art-text" src="https://github.com/user-attachments/assets/19d2a370-bb70-4d58-9f19-6faf74efb5c8" />
 
 
