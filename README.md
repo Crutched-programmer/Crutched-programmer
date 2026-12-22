@@ -1,4 +1,6 @@
 
+<img width="2266" height="288" alt="image" src="https://github.com/user-attachments/assets/539ee41f-01ca-40c9-8f61-43319ed330a8" />
+
 
 
 <h1 align='center'><a href="https://crutched-programmer.github.io/Crutched-programmer/">Greetings..I'm Crutched_programmer#9040</a></h1>                                                          
