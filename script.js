@@ -41,13 +41,15 @@
     });
   });
 
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add('is-visible');
-    });
-  }, { threshold: 0.08 });
+  if (typeof IntersectionObserver === 'function') {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+      });
+    }, { threshold: 0.08 });
 
-  sections.forEach(section => observer.observe(section));
+    sections.forEach(section => observer.observe(section));
+  }
 
   // Tiny active-section cue without introducing any extra colours.
   const setActive = () => {
@@ -69,4 +71,30 @@
 
   window.addEventListener('scroll', setActive, { passive: true });
   setActive();
+})();
+
+// ── Vinyl stack: click a record to swap the BandLab player ──
+(() => {
+  const stack = document.querySelector('.vinyl-stack');
+  if (!stack) return;
+
+  const now = document.getElementById('vinyl-now');
+  const frames = [...document.querySelectorAll('.vinyl-frames iframe')];
+  const discs = [...stack.querySelectorAll('.vinyl')];
+
+  const play = name => {
+    frames.forEach(f => { f.hidden = f.dataset.release !== name; });
+    discs.forEach(d => d.classList.toggle('active', d.dataset.release === name));
+    if (now) now.textContent = `Now playing · ${name}`;
+  };
+
+  discs.forEach(disc => disc.addEventListener('click', () => play(disc.dataset.release)));
+  stack.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const active = stack.querySelector('.vinyl.active') || discs[0];
+    const i = discs.indexOf(active);
+    const next = discs[(i + (e.key === 'Enter' ? 1 : discs.length - 1)) % discs.length];
+    play(next.dataset.release);
+    e.preventDefault();
+  });
 })();
