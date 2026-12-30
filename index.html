@@ -30,21 +30,22 @@
     <main>
 
       <section id="home" class="section section-home" data-accent="mint">
+        <canvas class="gl-bg" data-tint="mint" data-dark="0.16" data-warp="0.25" data-tintmix="0.06" data-gain="1.18" aria-hidden="true"></canvas>
         <div class="section-inner hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">Grade 11 · Chennai, India · Open to collabs</p>
+            <p class="eyebrow">Grade 11 student · Chennai, India · open to collabs</p>
             <h1>Sashant<br><span>Sankar</span></h1>
             <p class="hero-lead">
-              I build self-hosted tools, embedded hardware, and AI-integrated apps —
-              mostly because I can, sometimes because I should.
+              I build self-hosted tools, Arduino hardware and AI apps — usually because
+              an idea won't leave me alone until it actually works.
             </p>
             <div class="hero-actions">
-              <a class="button" href="#projects">View Projects</a>
+              <a class="button button-primary" href="#projects">View Projects</a>
               <a class="button button-plain" href="https://github.com/Crutched-programmer" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
             <div class="stats" aria-label="Portfolio statistics">
-              <div><strong>20+</strong><span>Projects Built</span></div>
-              <div><strong>5+</strong><span>Self-Hosted Services</span></div>
+              <div><strong>13</strong><span>Public Repos</span></div>
+              <div><strong>18</strong><span>Tools in Host-it</span></div>
               <div><strong>∞</strong><span>Ideas in Queue</span></div>
             </div>
           </div>
@@ -54,6 +55,7 @@
       </section>
 
       <section class="work-reel" aria-label="Electronics workbench photo reel">
+        <canvas class="gl-bg" data-tint="mint" data-dark="0.85" data-warp="0.5" aria-hidden="true"></canvas>
         <div class="film-viewport">
           <div class="film-track">
             <figure class="film-frame"><img src="assets/workbench/IMG_20241230_163524.jpg" alt="Electronics workbench project"></figure>
@@ -89,13 +91,14 @@
           <div class="about-grid">
             <div class="about-copy">
               <p>
-                I'm a Grade 11 CBSE student from Chennai, India who spends an unhealthy
-                amount of time turning wild ideas into real, working software and hardware.
+                I'm Sashant — a grade 11 CBSE student from Chennai. Most of what I know
+                about software and electronics came from picking ambitious ideas and
+                refusing to drop them until they worked.
               </p>
               <p>
-                My philosophy: if it can be self-hosted, it will be. I build AI chat agents,
-                terminal shells, Arduino macropads, loop pedals, network monitors, and things
-                that probably shouldn't exist — but do.
+                My rule of thumb: if it can be self-hosted, it will be. I've built AI chat
+                agents, a custom Linux shell, Arduino macropads, a loop pedal, network
+                monitors, even a cleaning robot with a mop taped to it.
               </p>
               <p>
                 I think in systems — inputs, outputs, constraints — and I ship fast.
@@ -115,7 +118,7 @@
                 <div><dt>discord</dt><dd>Crutched_programmer#9040</dd></div>
                 <div><dt>email</dt><dd>thyareoptimistic@gmail.com</dd></div>
                 <div><dt>school</dt><dd>Grade 11, CBSE · Chennai</dd></div>
-                <div><dt>hobby</dt><dd>Music tools, hardware hacks, AI</dd></div>
+                <div><dt>hobby</dt><dd>Synths, macropads, hardware hacks</dd></div>
               </dl>
             </div>
           </div>
@@ -123,28 +126,43 @@
       </section>
 
       <section id="projects" class="section section-projects" data-accent="peach">
+        <canvas class="gl-bg" data-tint="peach" data-dark="0.86" data-warp="0.6" aria-hidden="true"></canvas>
         <div class="section-inner">
           <div class="section-heading">
             <span>02 / projects</span>
-            <h2>What I have done so far:</h2>
-            <p>All self-hosted, most pushed at 2am, every one born from a specific itch to scratch.</p>
+            <h2>Things I've built</h2>
+            <p>Everything here runs on hardware I own and code I wrote — most of it pushed at 2am, all of it born from a specific itch.</p>
           </div>
 
-          <div class="project-gallery">
+          
+          <p class="rig-hint" id="cart-hint"><span class="hint-arrow" aria-hidden="true">▶</span> drag a cartridge onto the TV — or just click one</p>
+          <div class="console-rig" aria-label="Project console — drag a cartridge onto the TV or click to view">
+            <div class="crt-monitor">
+              <div class="crt-screen" id="tv-screen">
+                <div class="crt-head"><span id="tv-cat">SHELF</span><span>CRUTCHED-TV</span></div>
+                <div id="tv-card-slot"></div>
+                <div class="oled-scan" aria-hidden="true"></div>
+              </div>
+              <div class="console-slot" id="console-slot" aria-label="Cartridge slot"><span>▸ insert cartridge</span></div>
+            </div>
+            <div class="cart-shelf" id="cart-shelf" aria-label="Project cartridges — drag onto the TV or click"></div>
+          </div>
+
+          <div id="project-vault" hidden>
+            <div class="project-gallery">
 
             <article class="project-card project-featured">
               <div class="project-meta"><span>Ecosystem</span><span>18 tools</span></div>
               <h3>Host-it</h3>
               <p>
-                A local-first automation ecosystem — 18 modular tools built to run on recycled
-                hardware with zero cloud dependencies. Every project does one job and does it well:
-                no bloat, no external APIs, no subscriptions. Python stdlib is the primary dependency;
-                most tools need nothing else to run. The entire stack runs simultaneously on a low-spec Linux machine.
+                Host-it is my local-first automation ecosystem — 18 small tools that run
+                side by side on one low-spec Linux box. Each one does a single job and does
+                it well: no bloat, no external APIs, no subscriptions. Python's stdlib is
+                the main dependency; most tools need nothing else.
               </p>
               <p>
-                Built on four principles: make automation accessible on your own hardware,
-                eliminate cloud lock-in for personal tooling, keep every tool readable and modifiable,
-                and give every idea a push-ready home on GitHub the day it's born.
+                The idea behind it is simple: automation should live on your own hardware,
+                stay readable enough to modify, and never lock you into someone else's cloud.
               </p>
               <div class="project-links">
                 <a href="https://crutched-programmer.github.io/Host-it/" target="_blank" rel="noopener">🌐 host-it site ↗</a>
@@ -169,51 +187,61 @@
 
             <article class="project-card">
               <div class="project-meta"><span>AI</span><span>Python</span></div>
-              <h3>Sarvada</h3>
+              <h3>Sarvada MK 3</h3>
               <p>
-                Full-featured Streamlit chat agent on Sarvam AI. Multi-session, TTS/STT,
-                translation, memory summarization, 27 slash commands, VS Code-style sidebar.
+                A Streamlit chat interface for Sarvam AI, packed into a single Python file.
+                Multi-session conversations with memory compression, TTS and STT, translation,
+                file uploads, prompt templates and a set of inline slash commands — organised
+                into tabs like Chat, Translate, Voice, Stats and Favourites.
               </p>
               <div class="detail-list">
-                <span>Multi-session persistent chat + memory summarization</span>
-                <span>TTS: Sarvam <code>bulbul:v3</code>, speaker <code>shubh</code></span>
-                <span>STT microphone input</span>
-                <span>Indian language translation via Sarvam API</span>
-                <span>27 slash commands · prompt templates · favourites</span>
-                <span>File upload + context injection</span>
-                <span>VS Code-style nav rail (240px / 72px collapsed)</span>
-                <span><code>&lt;think&gt;</code> blocks stripped before TTS</span>
+                <span>Multi-session chat with memory compression</span>
+                <span>TTS + STT via Sarvam <code>bulbul:v3</code></span>
+                <span>Translation across Indian languages</span>
+                <span>File uploads with context injection</span>
+                <span>Inline slash commands · prompt templates · favourites</span>
+                <span>Everything in one Python file — no framework scaffolding</span>
+                <span>MK 4 (profiles + account sync) in development</span>
               </div>
-              <p class="stack">Python · Streamlit · Sarvam AI API · Port 8501</p>
+              <p class="stack">Python · Streamlit · Sarvam AI API · single file</p>
               <a class="card-link" href="https://github.com/Crutched-programmer/Sarvada" target="_blank" rel="noopener">repo ↗</a>
             </article>
 
             <article class="project-card">
               <div class="project-meta"><span>AI / CLI</span><span>Python</span></div>
-              <h3>Sashell</h3>
-              <p>Python terminal shell with AI safety features, Sarvam TTS, theming engine, plugin system, sysinfo panel, and Windows EXE packaging.</p>
+              <h3>Sashell MK 3</h3>
+              <p>
+                A real Linux shell with Sarvam AI as your safety net. You type actual
+                commands — the AI only steps in when something looks dangerous, broken,
+                or funny. There's also a retro CLI chat interface built in.
+              </p>
               <div class="detail-list">
-                <span>AI safety layer — flags dangerous commands before exec</span>
-                <span>Sarvam TTS for spoken shell feedback</span>
-                <span>Full theming engine with color schemes</span>
-                <span>Plugin system: weather, ipinfo, extensible</span>
-                <span>Sysinfo panel — RAM, CPU, disk</span>
-                <span>Standalone Windows EXE via PyInstaller</span>
+                <span>Real shell via <code>subprocess</code> — AI watches, doesn't take over</span>
+                <span>Flags dangerous or broken commands before they run</span>
+                <span>Plugin system to unlock extra functionality</span>
+                <span>TTS: Sarvam <code>bulbul:v3</code> → <code>pyttsx3</code> offline fallback</span>
+                <span>Command history saved with readline</span>
+                <span>Python 3 stdlib core · ships as a Windows <code>.exe</code></span>
               </div>
-              <p class="stack">Python · PyInstaller · Sarvam TTS API</p>
+              <p class="stack">Python 3 (stdlib) · sarvam-m API · pyttsx3 · PyInstaller</p>
               <a class="card-link" href="https://github.com/Crutched-programmer/Sashell" target="_blank" rel="noopener">repo ↗</a>
             </article>
 
             <article class="project-card">
               <div class="project-meta"><span>IoT / HW</span><span>C++</span></div>
-              <h3>MAKRO</h3>
-              <p>Metro UI macropad firmware builder for Arduino Leonardo. Define macros in a web UI, generate HID firmware, flash to hardware. Multi-MCU, multi-firmware-target.</p>
+              <h3>Makro MK 2</h3>
+              <p>
+                A drag-and-drop macropad firmware builder. Design your keymap on a visual
+                grid with physically accurate button sizing, and Makro generates
+                production-ready Arduino HID firmware — no manual C++ plumbing.
+              </p>
               <div class="detail-list">
-                <span>Arduino Leonardo (native USB HID)</span>
-                <span>Buttons on pins 2–11 → <code>Ctrl+Alt+N</code></span>
-                <span>Feedback LEDs · cartridge ID via 10-pin + 10kΩ pull-downs</span>
-                <span>Pro Micro · Elite-C · RP2040/Pi Pico · Teensy 2.0 · STM32 Blue Pill · Arduino Nano</span>
-                <span>Arduino HID (32U4) · CircuitPython/KMK · QMK · ZMK</span>
+                <span>Visual grid designer with Metro UI aesthetics (1×1 up to 12×12)</span>
+                <span>Real-time HTML preview of your layout</span>
+                <span>JSON-based config — easy to version control</span>
+                <span>Auto-generated HID firmware for ATmega32U4 boards</span>
+                <span>Standard HID keycodes + macro sequences</span>
+                <span>Vanilla HTML/CSS/JS front-end · Python code generator</span>
               </div>
               <p class="stack">C++ · Python · aiohttp · HTML/CSS/JS</p>
               <div class="project-links">
@@ -225,13 +253,17 @@
             <article class="project-card">
               <div class="project-meta"><span>Web / TV UI</span><span>Vanilla</span></div>
               <h3>WebTV MK IV</h3>
-              <p>Fire TV-style browser launcher. Arrow-key-only nav, hero banner, Discover tab, monochrome SVG tiles, keyboard macros, arrow-combo lock screen.</p>
+              <p>
+                A Fire TV-style launcher that lives in a single HTML file. Arrow-key-only
+                navigation, a proper app store with password-protected installs, an
+                arrow-combo lock screen and a keyboard macro system.
+              </p>
               <div class="detail-list">
-                <span>Fire TV-style hero banner + Discover / Store / Settings tabs</span>
+                <span>Metro/Material TV interface — hero banner, Discover, Store, Settings</span>
+                <span>App store with detail pages + password-gated installs</span>
                 <span>Monochrome SVG app tiles with pin/unpin + resize</span>
                 <span>Arrow-combo lock screen (4–8 key sequence)</span>
                 <span>Keyboard macro system</span>
-                <span>Favourites, password protection, app installer</span>
               </div>
               <p class="stack">HTML · CSS · Vanilla JS — zero deps, single file</p>
               <div class="project-links">
@@ -269,19 +301,55 @@
             </article>
 
             <article class="project-card">
-              <div class="project-meta"><span>IoT / HW</span><span>ESP32</span></div>
+              <div class="project-meta"><span>Wearable</span><span>HW</span></div>
               <h3>Smart Glasses</h3>
-              <p>AI wearable prototype — ESP32 + camera, on-device TFLite object detection, bone conduction audio output, BLE pairing to phone for extended inference.</p>
+              <p>
+                A lightweight wearable headset that puts system info, the time and
+                notifications right in your field of view. The electronics work —
+                right now I'm sourcing parts for the optical design.
+              </p>
               <div class="detail-list">
-                <span>ESP32 + camera module · bone conduction audio · Li-Po battery</span>
-                <span>TFLite object detection on-device</span>
-                <span>Audio description of detected objects</span>
-                <span>BLE → phone for heavier inference tasks</span>
+                <span>Heads-up display for system info, time, notifications</span>
+                <span>Working proof-of-concept hardware</span>
+                <span>Optical design in progress — sourcing materials</span>
               </div>
               <a class="card-link" href="https://github.com/Crutched-programmer" target="_blank" rel="noopener">repo ↗</a>
             </article>
 
+            <article class="project-card">
+              <div class="project-meta"><span>Audio / HW</span><span>Arduino</span></div>
+              <h3>Seekwave v0.1</h3>
+              <p>
+                An Arduino audio waveform analyzer. Feed it playback from a jack and it
+                draws the live mono waveform on an I2C OLED, in real time.
+              </p>
+              <div class="detail-list">
+                <span>Audio jack input — analyses what's playing</span>
+                <span>Real-time waveform on an I2C OLED</span>
+                <span>The prototype that has been staying a prototype since 2025</span>
+              </div>
+              <a class="card-link" href="https://github.com/Crutched-programmer/Seekwave-v0.1" target="_blank" rel="noopener">repo ↗</a>
+            </article>
+
+            <article class="project-card">
+              <div class="project-meta"><span>AI / Web</span><span>Python</span></div>
+              <h3>Planr</h3>
+              <p>
+                A study hub that schedules your study, homework, commitments and rest —
+                and still protects 8 hours of sleep. Now with a Quiz Me mode that
+                generates quizzes from your topics and profile.
+              </p>
+              <div class="detail-list">
+                <span>AI-generated study schedules with proper timing</span>
+                <span>Quiz Me — auto-generated quizzes from your topics</span>
+                <span>Coloured themes with a burnt-orange signature</span>
+                <span>Next up: calendar/alarms integration + IoT study-mode device</span>
+              </div>
+              <a class="card-link" href="https://github.com/Crutched-programmer/planr.github.io" target="_blank" rel="noopener">repo ↗</a>
+            </article>
+
           </div>
+          </div></div>
         </div>
       </section>
 
@@ -289,15 +357,15 @@
         <div class="section-inner">
           <div class="section-heading">
             <span>03 / music</span>
-            <h2>Im into music too:</h2>
-            <p>Beats, instrumentals, and ideas that start on a keyboard and end somewhere unexpected.</p>
+            <h2>I make music too</h2>
+            <p>Beats and instrumentals as Newton Beats — they start on a keyboard and end up somewhere unexpected.</p>
           </div>
 
           <div class="music-layout">
             <aside class="music-profile">
               <p class="music-kicker">Newton Beats / @newton_beats1948</p>
               <h3>Producer, keyboardist &amp; beatmaker.</h3>
-              <p>I make beats and instrumental music. Bring a vocal idea; I’ll take care of the rest.</p>
+              <p>I'm Newton Beats on BandLab — I make beats and instrumental music. Got a vocal idea? Send it over, I'll take care of the rest.</p>
               <dl class="music-facts">
                 <div><dt>based in</dt><dd>Chennai, Tamil Nadu</dd></div>
                 <div><dt>sounds like</dt><dd>Pop · Hip Hop · Electronic · House · Dance</dd></div>
@@ -306,23 +374,47 @@
               <a class="music-profile-link" href="https://www.bandlab.com/newton_beats1948" target="_blank" rel="noopener">Visit BandLab profile ↗</a>
             </aside>
 
-            <div class="music-player-grid" aria-label="Playable music releases">
-              <article class="music-player">
-                <div class="release-header"><div><span>Single · 2025</span><h3>Marimba</h3></div><span>01 track</span></div>
-                <iframe title="Marimba by Newton Beats" src="https://www.bandlab.com/embed/collection/?id=4db70e13-3624-f011-8b3d-000d3a930a0a" loading="lazy" allow="autoplay" allowfullscreen></iframe>
-              </article>
-              <article class="music-player">
-                <div class="release-header"><div><span>EP · 2025</span><h3>Alphabet</h3></div><span>06 tracks</span></div>
-                <iframe title="Alphabet by Newton Beats" src="https://www.bandlab.com/embed/collection/?id=0d88791d-3524-f011-8b3d-000d3a930a0a" loading="lazy" allow="autoplay" allowfullscreen></iframe>
-              </article>
-              <article class="music-player">
-                <div class="release-header"><div><span>Album · 2024</span><h3>i!</h3></div><span>12 tracks</span></div>
-                <iframe title="i! by Newton Beats" src="https://www.bandlab.com/embed/collection/?id=96551930-6cb5-ef11-88cf-000d3a930b95" loading="lazy" allow="autoplay" allowfullscreen></iframe>
-              </article>
-              <article class="music-player">
-                <div class="release-header"><div><span>EP · 2024</span><h3>904</h3></div><span>04 tracks</span></div>
-                <iframe title="904 by Newton Beats" src="https://www.bandlab.com/embed/collection/?id=41411224-b4a7-ef11-88cf-000d3a930b95" loading="lazy" allow="autoplay" allowfullscreen></iframe>
-              </article>
+            <p class="rig-hint" id="disc-hint"><span class="hint-arrow" aria-hidden="true">▶</span> drag a disc onto the deck — or click one to play</p>
+            <div class="vinyl-stage" aria-label="Releases — drag a disc from the stack onto the deck, or click to play">
+              <div class="vinyl-deck" id="vinyl-deck">
+                <div class="oled">
+                  <div class="oled-row"><span>NEWTON BEATS · DECK-01</span><span id="oled-idx">TRK 01</span></div>
+                  <div class="oled-title" id="oled-title">MARIMBA</div>
+                  <div class="oled-sub" id="oled-sub">SINGLE · 2025 · 01 TRACK</div>
+                  <div class="oled-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="oled-scan" aria-hidden="true"></div>
+                </div>
+                <div class="vinyl-slot" id="vinyl-slot" aria-label="Disc slot">
+                  <div class="vinyl-spin" id="vinyl-spin"><span id="spin-label">M</span></div>
+                  <span class="slot-hint">▸ drop disc here</span>
+                </div>
+                <div class="vinyl-frames">
+                  <iframe data-release="Marimba" data-idx="01" title="Marimba by Newton Beats" src="https://www.bandlab.com/embed/collection/?id=4db70e13-3624-f011-8b3d-000d3a930a0a" loading="lazy" allow="autoplay" allowfullscreen></iframe>
+                  <iframe data-release="Alphabet" data-idx="02" data-meta="EP · 2025 · 06 TRACKS" title="Alphabet by Newton Beats" src="https://www.bandlab.com/embed/collection/?id=0d88791d-3524-f011-8b3d-000d3a930a0a" loading="lazy" allow="autoplay" allowfullscreen hidden></iframe>
+                  <iframe data-release="i!" data-idx="03" data-meta="ALBUM · 2024 · 12 TRACKS" title="i! by Newton Beats" src="https://www.bandlab.com/embed/collection/?id=96551930-6cb5-ef11-88cf-000d3a930b95" loading="lazy" allow="autoplay" allowfullscreen hidden></iframe>
+                  <iframe data-release="904" data-idx="04" data-meta="EP · 2024 · 04 TRACKS" title="904 by Newton Beats" src="https://www.bandlab.com/embed/collection/?id=41411224-b4a7-ef11-88cf-000d3a930b95" loading="lazy" allow="autoplay" allowfullscreen hidden></iframe>
+                </div>
+                <div class="vinyl-player-head">
+                  <span id="vinyl-now">Now playing · Marimba</span>
+                  <span>bandlab ↗</span>
+                </div>
+              </div>
+
+              <div class="vinyl-stack" tabindex="0">
+                <button class="vinyl active" draggable="true" data-release="Marimba" data-meta="SINGLE · 2025 · 01 TRACK" style="--i:0" aria-label="Play Marimba">
+                  <span class="vinyl-label"><b>Marimba</b><i>Single · 2025 · 01 track</i></span>
+                </button>
+                <button class="vinyl" draggable="true" data-release="Alphabet" data-meta="EP · 2025 · 06 TRACKS" style="--i:1" aria-label="Play Alphabet">
+                  <span class="vinyl-label"><b>Alphabet</b><i>EP · 2025 · 06 tracks</i></span>
+                </button>
+                <button class="vinyl" draggable="true" data-release="i!" data-meta="ALBUM · 2024 · 12 TRACKS" style="--i:2" aria-label="Play i!">
+                  <span class="vinyl-label"><b>i!</b><i>Album · 2024 · 12 tracks</i></span>
+                </button>
+                <button class="vinyl" draggable="true" data-release="904" data-meta="EP · 2024 · 04 TRACKS" style="--i:3" aria-label="Play 904">
+                  <span class="vinyl-label"><b>904</b><i>EP · 2024 · 04 tracks</i></span>
+                </button>
+                <span class="vinyl-hint" aria-hidden="true">drag a disc onto the deck</span>
+              </div>
             </div>
           </div>
         </div>
@@ -333,11 +425,11 @@
           <div>
             <div class="section-heading">
               <span>04 / contact</span>
-              <h2>I would love to hear from you</h2>
+              <h2>Say hi</h2>
             </div>
             <p class="contact-lead">
-              Grade 11 student in Chennai, always looking for interesting collabs,
-              hardware projects, or people who think self-hosting everything is a personality trait.
+              Whether it's a collab, a hardware project, or you just want to argue that
+              self-hosting everything is a personality trait — my inbox is open.
             </p>
             <div class="contact-links">
               <a href="https://github.com/Crutched-programmer" target="_blank" rel="noopener">GitHub · Crutched-programmer ↗</a>
@@ -359,7 +451,7 @@ $ <span class="cursor">█</span></code></pre>
         </div>
 
         <footer>
-          built by Crutched_programmer · Chennai, India · 2025
+          built by Crutched_programmer · Chennai, India · 2026
         </footer>
       </section>
 
@@ -367,5 +459,6 @@ $ <span class="cursor">█</span></code></pre>
   </div>
 
   <script src="script.js"></script>
+  <script src="webgl.js"></script>
 </body>
 </html>
