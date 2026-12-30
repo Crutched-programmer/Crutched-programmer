@@ -30,7 +30,7 @@
     <main>
 
       <section id="home" class="section section-home" data-accent="mint">
-        <canvas class="gl-bg" data-tint="mint" data-dark="0.42" data-warp="1" aria-hidden="true"></canvas>
+        <canvas class="gl-bg" data-tint="mint" data-dark="0.16" data-warp="0.25" data-tintmix="0.06" data-gain="1.18" aria-hidden="true"></canvas>
         <div class="section-inner hero-grid">
           <div class="hero-copy">
             <p class="eyebrow">Grade 11 student · Chennai, India · open to collabs</p>
@@ -154,77 +154,92 @@
                 <a href="https://github.com/Crutched-programmer/Host-it" target="_blank" rel="noopener">GitHub ↗</a>
               </div>
 
-              <div class="tool-grid">
-                <div><b>Files</b><strong>FileVault</strong><p>Self-hosted file vault — Flask + SQLite. Upload, tag, retrieve files over LAN. No cloud, no subscriptions.</p></div>
-                <div><b>Web</b><strong>linkdrop</strong><p>Local network URL clipboard. Drop a link on one device, open it on another — zero copy-paste friction.</p></div>
-                <div><b>Web</b><strong>tempdrop</strong><p>Self-destructing file share with QR code generation. Files vanish after one download or a timeout.</p></div>
-                <div><b>Web</b><strong>quicknote</strong><p>One persistent textarea over LAN. One note, always there, always in sync. Stupid simple by design.</p></div>
-                <div><b>Network</b><strong>NetWatch</strong><p>Local network monitor. ARP scan, continuous ping, device history, live web dashboard.</p></div>
-                <div><b>System</b><strong>SysWatch</strong><p>System metrics daemon. CPU, RAM, disk, temp — logged continuously and served as a live dashboard.</p></div>
-                <div><b>Sync</b><strong>SyncDrop</strong><p>Bidirectional file sync via inotify + rsync. Watch folders, sync on change. Your own Dropbox, minus Dropbox.</p></div>
-                <div><b>System</b><strong>driftlog</strong><p>Passive activity logger. Records active windows, builds a timeline of your day automatically.</p></div>
-                <div><b>System</b><strong>clipstack</strong><p>Clipboard history manager. Every copy saved, searchable, recoverable. Never lose a paste again.</p></div>
-                <div><b>Audio</b><strong>AudioDucker</strong><p>Speech-triggered ducking daemon. TFLite detects voice, PulseAudio fades background audio automatically.</p></div>
-                <div><b>Power</b><strong>gridwatch</strong><p>Home power monitor. Tracks voltage, current, consumption — SQLite logging + web dashboard.</p></div>
-                <div><b>Photos</b><strong>snapstack</strong><p>Self-hosted photo backup. Auto-uploads over LAN, organises by date, serves a browsable gallery.</p></div>
+              <div class="console-rig" aria-label="Host-it tool console — drag a cartridge onto the monitor or click to view">
+                <div class="crt-monitor">
+                  <div class="crt-screen" id="crt-screen">
+                    <div class="crt-head"><span id="crt-cat">ECOSYSTEM</span><span>CRT-18</span></div>
+                    <div class="crt-title" id="crt-name">HOST-IT</div>
+                    <div class="crt-desc" id="crt-desc">18 tools on one low-spec Linux box. Insert a cartridge from the shelf to inspect it.</div>
+                    <div class="crt-foot" id="crt-foot">LOCAL-FIRST · NO CLOUD · STDLIB ONLY</div>
+                    <div class="crt-scan" aria-hidden="true"></div>
+                  </div>
+                  <div class="console-slot" id="console-slot" aria-label="Cartridge slot"><span>▸ insert cartridge</span></div>
+                </div>
+                <div class="cart-shelf" id="cart-shelf">
+                  <button class="cartridge" draggable="true" data-cat="FILES" data-name="FileVault" data-desc="Self-hosted file vault — Flask + SQLite. Upload, tag and retrieve files over LAN. No cloud, no subscriptions."><span class="cart-tab t-files"></span><b>FileVault</b></button>
+                  <button class="cartridge" draggable="true" data-cat="WEB" data-name="linkdrop" data-desc="Local network URL clipboard. Drop a link on one device, open it on another — zero copy-paste friction."><span class="cart-tab t-web"></span><b>linkdrop</b></button>
+                  <button class="cartridge" draggable="true" data-cat="WEB" data-name="tempdrop" data-desc="Self-destructing file share with QR code generation. Files vanish after one download or a timeout."><span class="cart-tab t-web"></span><b>tempdrop</b></button>
+                  <button class="cartridge" draggable="true" data-cat="WEB" data-name="quicknote" data-desc="One persistent textarea over LAN. One note, always there, always in sync. Stupid simple by design."><span class="cart-tab t-web"></span><b>quicknote</b></button>
+                  <button class="cartridge" draggable="true" data-cat="NETWORK" data-name="NetWatch" data-desc="Local network monitor. ARP scan, continuous ping, device history, live web dashboard."><span class="cart-tab t-net"></span><b>NetWatch</b></button>
+                  <button class="cartridge" draggable="true" data-cat="SYSTEM" data-name="SysWatch" data-desc="System metrics daemon. CPU, RAM, disk, temp — logged continuously and served as a live dashboard."><span class="cart-tab t-sys"></span><b>SysWatch</b></button>
+                  <button class="cartridge" draggable="true" data-cat="SYNC" data-name="SyncDrop" data-desc="Bidirectional file sync via inotify + rsync. Watch folders, sync on change. Your own Dropbox, minus Dropbox."><span class="cart-tab t-sync"></span><b>SyncDrop</b></button>
+                  <button class="cartridge" draggable="true" data-cat="SYSTEM" data-name="driftlog" data-desc="Passive activity logger. Records active windows, builds a timeline of your day automatically."><span class="cart-tab t-sys"></span><b>driftlog</b></button>
+                  <button class="cartridge" draggable="true" data-cat="SYSTEM" data-name="clipstack" data-desc="Clipboard history manager. Every copy saved, searchable, recoverable. Never lose a paste again."><span class="cart-tab t-sys"></span><b>clipstack</b></button>
+                  <button class="cartridge" draggable="true" data-cat="AUDIO" data-name="AudioDucker" data-desc="Speech-triggered ducking daemon. TFLite detects voice, PulseAudio fades background audio automatically."><span class="cart-tab t-audio"></span><b>AudioDucker</b></button>
+                  <button class="cartridge" draggable="true" data-cat="POWER" data-name="gridwatch" data-desc="Home power monitor. Tracks voltage, current, consumption — SQLite logging + web dashboard."><span class="cart-tab t-pow"></span><b>gridwatch</b></button>
+                  <button class="cartridge" draggable="true" data-cat="PHOTOS" data-name="snapstack" data-desc="Self-hosted photo backup. Auto-uploads over LAN, organises by date, serves a browsable gallery."><span class="cart-tab t-photo"></span><b>snapstack</b></button>
+                  <button class="cartridge cart-more" draggable="true" data-cat="SHELF" data-name="+6 more" data-desc="The shelf holds 18 tools in total — the rest live in the Host-it repo. Go dig."><span class="cart-tab t-more"></span><b>+6 more</b></button>
+                </div>
               </div>
             </article>
 
             <article class="project-card">
               <div class="project-meta"><span>AI</span><span>Python</span></div>
-              <h3>Sarvada</h3>
+              <h3>Sarvada MK 3</h3>
               <p>
-                A fully custom Streamlit UI for Sarvam AI. Multi-session chat with memory
-                summarisation, TTS and STT, document intelligence, translation across Indian
-                languages, and 27 slash commands — wrapped in a VS Code-style interface.
+                A Streamlit chat interface for Sarvam AI, packed into a single Python file.
+                Multi-session conversations with memory compression, TTS and STT, translation,
+                file uploads, prompt templates and a set of inline slash commands — organised
+                into tabs like Chat, Translate, Voice, Stats and Favourites.
               </p>
               <div class="detail-list">
-                <span>Multi-session persistent chat + memory summarisation</span>
-                <span>TTS: Sarvam <code>bulbul:v3</code>, speaker <code>shubh</code></span>
-                <span>STT microphone input + audio transcription</span>
-                <span>Document intelligence + file upload with context injection</span>
-                <span>Indian language translation via Sarvam API</span>
-                <span>27 slash commands · prompt templates · favourites</span>
-                <span>VS Code-style nav rail (240px / 72px collapsed)</span>
+                <span>Multi-session chat with memory compression</span>
+                <span>TTS + STT via Sarvam <code>bulbul:v3</code></span>
+                <span>Translation across Indian languages</span>
+                <span>File uploads with context injection</span>
+                <span>Inline slash commands · prompt templates · favourites</span>
+                <span>Everything in one Python file — no framework scaffolding</span>
+                <span>MK 4 (profiles + account sync) in development</span>
               </div>
-              <p class="stack">Python · Streamlit · Sarvam AI API · Port 8501</p>
+              <p class="stack">Python · Streamlit · Sarvam AI API · single file</p>
               <a class="card-link" href="https://github.com/Crutched-programmer/Sarvada" target="_blank" rel="noopener">repo ↗</a>
             </article>
 
             <article class="project-card">
               <div class="project-meta"><span>AI / CLI</span><span>Python</span></div>
-              <h3>Sashell</h3>
+              <h3>Sashell MK 3</h3>
               <p>
-                An AI-powered Linux shell. Type what you want in plain English and Sashell
-                translates it into real commands, checks them for typos and dangerous
-                operations, and talks back with TTS in multiple voices and Indian languages.
+                A real Linux shell with Sarvam AI as your safety net. You type actual
+                commands — the AI only steps in when something looks dangerous, broken,
+                or funny. There's also a retro CLI chat interface built in.
               </p>
               <div class="detail-list">
-                <span>Plain English → Linux command translation (Sarvam AI)</span>
-                <span>Mistake scanning — from spelling errors to dangerous commands</span>
-                <span>Retro CLI chat interface built in</span>
-                <span>Sarvam TTS with many voices + pyttsx3 offline fallback</span>
-                <span>Theming engine and extensible plugins (weather, ipinfo)</span>
-                <span>Ships as a standalone Windows EXE via PyInstaller</span>
+                <span>Real shell via <code>subprocess</code> — AI watches, doesn't take over</span>
+                <span>Flags dangerous or broken commands before they run</span>
+                <span>Plugin system to unlock extra functionality</span>
+                <span>TTS: Sarvam <code>bulbul:v3</code> → <code>pyttsx3</code> offline fallback</span>
+                <span>Command history saved with readline</span>
+                <span>Python 3 stdlib core · ships as a Windows <code>.exe</code></span>
               </div>
-              <p class="stack">Python · PyInstaller · Sarvam TTS API</p>
+              <p class="stack">Python 3 (stdlib) · sarvam-m API · pyttsx3 · PyInstaller</p>
               <a class="card-link" href="https://github.com/Crutched-programmer/Sashell" target="_blank" rel="noopener">repo ↗</a>
             </article>
 
             <article class="project-card">
               <div class="project-meta"><span>IoT / HW</span><span>C++</span></div>
-              <h3>Makro</h3>
+              <h3>Makro MK 2</h3>
               <p>
-                A drag-and-drop builder for macropad firmware. Drop components onto a grid,
-                pick your microcontroller, enter the keybinds — Makro writes the firmware
-                for you instantly.
+                A drag-and-drop macropad firmware builder. Design your keymap on a visual
+                grid with physically accurate button sizing, and Makro generates
+                production-ready Arduino HID firmware — no manual C++ plumbing.
               </p>
               <div class="detail-list">
-                <span>Drag-and-drop component grid with live code generation</span>
-                <span>Arduino Leonardo (native USB HID)</span>
-                <span>Feedback LEDs · cartridge ID via 10-pin + 10kΩ pull-downs</span>
-                <span>Pro Micro · Elite-C · RP2040/Pi Pico · Teensy 2.0 · STM32 Blue Pill · Arduino Nano</span>
-                <span>Arduino HID (32U4) · CircuitPython/KMK · QMK · ZMK</span>
+                <span>Visual grid designer with Metro UI aesthetics (1×1 up to 12×12)</span>
+                <span>Real-time HTML preview of your layout</span>
+                <span>JSON-based config — easy to version control</span>
+                <span>Auto-generated HID firmware for ATmega32U4 boards</span>
+                <span>Standard HID keycodes + macro sequences</span>
+                <span>Vanilla HTML/CSS/JS front-end · Python code generator</span>
               </div>
               <p class="stack">C++ · Python · aiohttp · HTML/CSS/JS</p>
               <div class="project-links">
@@ -301,15 +316,15 @@
 
             <article class="project-card">
               <div class="project-meta"><span>Audio / HW</span><span>Arduino</span></div>
-              <h3>Seekwave</h3>
+              <h3>Seekwave v0.1</h3>
               <p>
-                A real-time waveform monitor. Audio goes in from a jack, and the live
-                mono waveform lands on an I2C OLED — no buffering, no delay.
+                An Arduino audio waveform analyzer. Feed it playback from a jack and it
+                draws the live mono waveform on an I2C OLED, in real time.
               </p>
               <div class="detail-list">
-                <span>Audio jack input, mono signal analysis</span>
-                <span>Live waveform rendering on an I2C OLED</span>
-                <span>Real-time, on an Arduino</span>
+                <span>Audio jack input — analyses what's playing</span>
+                <span>Real-time waveform on an I2C OLED</span>
+                <span>The prototype that has been staying a prototype since 2025</span>
               </div>
               <a class="card-link" href="https://github.com/Crutched-programmer/Seekwave-v0.1" target="_blank" rel="noopener">repo ↗</a>
             </article>
@@ -318,13 +333,15 @@
               <div class="project-meta"><span>AI / Web</span><span>Python</span></div>
               <h3>Planr</h3>
               <p>
-                A study hub that uses AI to schedule your study, homework and
-                commitments — and still protects 8 hours of sleep.
+                A study hub that schedules your study, homework, commitments and rest —
+                and still protects 8 hours of sleep. Now with a Quiz Me mode that
+                generates quizzes from your topics and profile.
               </p>
               <div class="detail-list">
                 <span>AI-generated study schedules with proper timing</span>
-                <span>Balances study, homework, commitments and rest</span>
-                <span>Built for students, by a student</span>
+                <span>Quiz Me — auto-generated quizzes from your topics</span>
+                <span>Coloured themes with a burnt-orange signature</span>
+                <span>Next up: calendar/alarms integration + IoT study-mode device</span>
               </div>
               <a class="card-link" href="https://github.com/Crutched-programmer/planr.github.io" target="_blank" rel="noopener">repo ↗</a>
             </article>
@@ -354,34 +371,45 @@
               <a class="music-profile-link" href="https://www.bandlab.com/newton_beats1948" target="_blank" rel="noopener">Visit BandLab profile ↗</a>
             </aside>
 
-            <div class="vinyl-stage" aria-label="Releases — hover the stack to fan it out, click a record to play">
-              <div class="vinyl-player">
+            <div class="vinyl-stage" aria-label="Releases — drag a disc from the stack onto the deck, or click to play">
+              <div class="vinyl-deck" id="vinyl-deck">
+                <div class="oled">
+                  <div class="oled-row"><span>NEWTON BEATS · DECK-01</span><span id="oled-idx">TRK 01</span></div>
+                  <div class="oled-title" id="oled-title">MARIMBA</div>
+                  <div class="oled-sub" id="oled-sub">SINGLE · 2025 · 01 TRACK</div>
+                  <div class="oled-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="oled-scan" aria-hidden="true"></div>
+                </div>
+                <div class="vinyl-slot" id="vinyl-slot" aria-label="Disc slot">
+                  <div class="vinyl-spin" id="vinyl-spin"><span id="spin-label">M</span></div>
+                  <span class="slot-hint">▸ drop disc here</span>
+                </div>
+                <div class="vinyl-frames">
+                  <iframe data-release="Marimba" data-idx="01" title="Marimba by Newton Beats" src="https://www.bandlab.com/embed/collection/?id=4db70e13-3624-f011-8b3d-000d3a930a0a" loading="lazy" allow="autoplay" allowfullscreen></iframe>
+                  <iframe data-release="Alphabet" data-idx="02" data-meta="EP · 2025 · 06 TRACKS" title="Alphabet by Newton Beats" src="https://www.bandlab.com/embed/collection/?id=0d88791d-3524-f011-8b3d-000d3a930a0a" loading="lazy" allow="autoplay" allowfullscreen hidden></iframe>
+                  <iframe data-release="i!" data-idx="03" data-meta="ALBUM · 2024 · 12 TRACKS" title="i! by Newton Beats" src="https://www.bandlab.com/embed/collection/?id=96551930-6cb5-ef11-88cf-000d3a930b95" loading="lazy" allow="autoplay" allowfullscreen hidden></iframe>
+                  <iframe data-release="904" data-idx="04" data-meta="EP · 2024 · 04 TRACKS" title="904 by Newton Beats" src="https://www.bandlab.com/embed/collection/?id=41411224-b4a7-ef11-88cf-000d3a930b95" loading="lazy" allow="autoplay" allowfullscreen hidden></iframe>
+                </div>
                 <div class="vinyl-player-head">
                   <span id="vinyl-now">Now playing · Marimba</span>
                   <span>bandlab ↗</span>
                 </div>
-                <div class="vinyl-frames">
-                  <iframe data-release="Marimba" title="Marimba by Newton Beats" src="https://www.bandlab.com/embed/collection/?id=4db70e13-3624-f011-8b3d-000d3a930a0a" loading="lazy" allow="autoplay" allowfullscreen></iframe>
-                  <iframe data-release="Alphabet" title="Alphabet by Newton Beats" src="https://www.bandlab.com/embed/collection/?id=0d88791d-3524-f011-8b3d-000d3a930a0a" loading="lazy" allow="autoplay" allowfullscreen hidden></iframe>
-                  <iframe data-release="i!" title="i! by Newton Beats" src="https://www.bandlab.com/embed/collection/?id=96551930-6cb5-ef11-88cf-000d3a930b95" loading="lazy" allow="autoplay" allowfullscreen hidden></iframe>
-                  <iframe data-release="904" title="904 by Newton Beats" src="https://www.bandlab.com/embed/collection/?id=41411224-b4a7-ef11-88cf-000d3a930b95" loading="lazy" allow="autoplay" allowfullscreen hidden></iframe>
-                </div>
               </div>
 
               <div class="vinyl-stack" tabindex="0">
-                <button class="vinyl active" data-release="Marimba" style="--i:0" aria-label="Play Marimba">
+                <button class="vinyl active" draggable="true" data-release="Marimba" data-meta="SINGLE · 2025 · 01 TRACK" style="--i:0" aria-label="Play Marimba">
                   <span class="vinyl-label"><b>Marimba</b><i>Single · 2025 · 01 track</i></span>
                 </button>
-                <button class="vinyl" data-release="Alphabet" style="--i:1" aria-label="Play Alphabet">
+                <button class="vinyl" draggable="true" data-release="Alphabet" data-meta="EP · 2025 · 06 TRACKS" style="--i:1" aria-label="Play Alphabet">
                   <span class="vinyl-label"><b>Alphabet</b><i>EP · 2025 · 06 tracks</i></span>
                 </button>
-                <button class="vinyl" data-release="i!" style="--i:2" aria-label="Play i!">
+                <button class="vinyl" draggable="true" data-release="i!" data-meta="ALBUM · 2024 · 12 TRACKS" style="--i:2" aria-label="Play i!">
                   <span class="vinyl-label"><b>i!</b><i>Album · 2024 · 12 tracks</i></span>
                 </button>
-                <button class="vinyl" data-release="904" style="--i:3" aria-label="Play 904">
+                <button class="vinyl" draggable="true" data-release="904" data-meta="EP · 2024 · 04 TRACKS" style="--i:3" aria-label="Play 904">
                   <span class="vinyl-label"><b>904</b><i>EP · 2024 · 04 tracks</i></span>
                 </button>
-                <span class="vinyl-hint" aria-hidden="true">hover to flip through</span>
+                <span class="vinyl-hint" aria-hidden="true">drag a disc onto the deck</span>
               </div>
             </div>
           </div>

@@ -73,28 +73,96 @@
   setActive();
 })();
 
-// ── Vinyl stack: click a record to swap the BandLab player ──
+// ── Cartridge console (Host-it) + vinyl deck (music) ──
+// Same pattern for both: a shelf/stack of items, drag-and-drop
+// (click/tap as fallback) onto a slot, and a pixel screen that
+// reflects the inserted item.
+
+const wireDrop = (slot, onDrop) => {
+  if (!slot) return;
+  slot.addEventListener('dragover', e => { e.preventDefault(); slot.classList.add('hover'); });
+  slot.addEventListener('dragleave', () => slot.classList.remove('hover'));
+  slot.addEventListener('drop', e => {
+    e.preventDefault();
+    slot.classList.remove('hover');
+    const id = e.dataTransfer.getData('text/plain');
+    if (id) onDrop(id);
+  });
+};
+
+// Host-it console: cartridges -> CRT monitor
 (() => {
-  const stack = document.querySelector('.vinyl-stack');
-  if (!stack) return;
+  const slot = document.getElementById('console-slot');
+  if (!slot) return;
 
-  const now = document.getElementById('vinyl-now');
-  const frames = [...document.querySelectorAll('.vinyl-frames iframe')];
-  const discs = [...stack.querySelectorAll('.vinyl')];
+  const cat = document.getElementById('crt-cat');
+  const name = document.getElementById('crt-name');
+  const desc = document.getElementById('crt-desc');
+  const foot = document.getElementById('crt-foot');
+  const carts = [...document.querySelectorAll('.cartridge')];
 
-  const play = name => {
-    frames.forEach(f => { f.hidden = f.dataset.release !== name; });
-    discs.forEach(d => d.classList.toggle('active', d.dataset.release === name));
-    if (now) now.textContent = `Now playing · ${name}`;
+  const load = c => {
+    cat.textContent = c.dataset.cat;
+    name.textContent = c.dataset.name.toUpperCase();
+    desc.textContent = c.dataset.desc;
+    foot.textContent = 'HOST-IT CARTRIDGE · INSERTED ✓';
+    carts.forEach(x => x.classList.toggle('active', x === c));
   };
 
-  discs.forEach(disc => disc.addEventListener('click', () => play(disc.dataset.release)));
-  stack.addEventListener('keydown', e => {
+  carts.forEach((c, i) => {
+    c.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', String(i)));
+    c.addEventListener('click', () => load(c));
+  });
+  wireDrop(slot, i => { const c = carts[+i]; if (c) load(c); });
+  slot.addEventListener('click', () => {
+    const active = document.querySelector('.cartridge.active');
+    if (active) load(active);
+  });
+})();
+
+// Vinyl deck: discs -> slot, pixel OLED shows the song info
+(() => {
+  const slot = document.getElementById('vinyl-slot');
+  const deck = document.getElementById('vinyl-deck');
+  if (!slot || !deck) return;
+
+  const title = document.getElementById('oled-title');
+  const sub = document.getElementById('oled-sub');
+  const idx = document.getElementById('oled-idx');
+  const spinLabel = document.getElementById('spin-label');
+  const now = document.getElementById('vinyl-now');
+  const frames = [...document.querySelectorAll('.vinyl-frames iframe')];
+  const discs = [...document.querySelectorAll('.vinyl')];
+
+  const play = d => {
+    frames.forEach(f => { f.hidden = f.dataset.release !== d.dataset.release; });
+    discs.forEach(x => x.classList.toggle('active', x === d));
+    title.textContent = d.dataset.release.toUpperCase();
+    sub.textContent = d.dataset.meta || '';
+    idx.textContent = `TRK ${(discs.indexOf(d) + 1).toString().padStart(2, '0')}`;
+    spinLabel.textContent = d.dataset.release.charAt(0).toUpperCase();
+    if (now) now.textContent = `Now playing · ${d.dataset.release}`;
+  };
+
+  discs.forEach((d, i) => {
+    d.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', String(i)));
+    d.addEventListener('click', () => play(d));
+  });
+  wireDrop(slot, i => { const d = discs[+i]; if (d) play(d); });
+  deck.addEventListener('drop', e => {   // dropping anywhere on the deck counts
+    const d = discs[+e.dataTransfer.getData('text/plain')];
+    if (d) play(d);
+  });
+  slot.addEventListener('click', () => {
+    const active = document.querySelector('.vinyl.active');
+    if (active) play(active);
+  });
+  document.querySelector('.vinyl-stack')?.addEventListener('keydown', e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
-    const active = stack.querySelector('.vinyl.active') || discs[0];
+    const active = document.querySelector('.vinyl.active') || discs[0];
     const i = discs.indexOf(active);
     const next = discs[(i + (e.key === 'Enter' ? 1 : discs.length - 1)) % discs.length];
-    play(next.dataset.release);
+    play(next);
     e.preventDefault();
   });
 })();

@@ -29,7 +29,7 @@ void main(){ v_uv = a_pos * .5 + .5; gl_Position = vec4(a_pos, 0., 1.); }`;
 precision mediump float;
 varying vec2 v_uv;
 uniform sampler2D u_tex;
-uniform float u_time, u_dark, u_warp, u_mode;
+uniform float u_time, u_dark, u_warp, u_mode, u_tintmix, u_gain;
 uniform vec2 u_res, u_img, u_mouse;
 uniform vec3 u_tint;
 
@@ -55,7 +55,7 @@ void main(){
          * sin(d * 22.0 - u_time * 2.1) * .006 * u_warp;
     col = texture2D(u_tex, clamp(cuv, 0.0, 1.0)).rgb;
     float lum = dot(col, vec3(.299, .587, .114));
-    col = mix(col, mix(col * .3, vec3(1.), lum * lum) * u_tint, .18);
+    col = mix(col, mix(col * .3, vec3(1.), lum * lum) * u_tint, u_tintmix);
   } else {
     vec2 p = uv * vec2(u_res.x / u_res.y, 1.0) * 3.0;
     float flow = sin(p.x * 1.7 + u_time * .4)
@@ -67,9 +67,10 @@ void main(){
   }
 
   float vig = smoothstep(1.3, .3, length(uv - .5));
-  col *= mix(.72, 1.0, vig);
+  col *= mix(mix(.72, 1.0, vig), 1.0, 1.0 - u_warp);   /* low-warp scenes keep the cat clear */
   col *= 1.0 - u_dark * (1.0 - smoothstep(.05, .95, uv.x) * .35);
-  col *= 1.0 - .05 * step(1.0, mod(gl_FragCoord.y, 3.0));
+  col *= 1.0 - .05 * u_warp * step(1.0, mod(gl_FragCoord.y, 3.0));
+  col *= u_gain;
   gl_FragColor = vec4(col, 1.0);
 }`;
 
@@ -128,18 +129,22 @@ void main(){
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([10, 10, 10]));
 
     const U = {};
-    ['u_tex','u_time','u_dark','u_warp','u_mode','u_res','u_img','u_mouse','u_tint']
+    ['u_tex','u_time','u_dark','u_warp','u_mode','u_res','u_img','u_mouse','u_tint','u_tintmix','u_gain']
       .forEach(n => U[n] = gl.getUniformLocation(prog, n));
 
     const cfg = {
       dark: parseFloat(canvas.dataset.dark || '0.6'),
       warp: parseFloat(canvas.dataset.warp || '1'),
+      tintmix: parseFloat(canvas.dataset.tintmix || '0.18'),
+      gain: parseFloat(canvas.dataset.gain || '1'),
       tint: ACCENTS[canvas.dataset.tint] || ACCENTS.mint,
     };
 
     gl.uniform1i(U.u_tex, 0);
     gl.uniform1f(U.u_dark, cfg.dark);
     gl.uniform1f(U.u_warp, cfg.warp);
+    gl.uniform1f(U.u_tintmix, cfg.tintmix);
+    gl.uniform1f(U.u_gain, cfg.gain);
     gl.uniform3f(U.u_tint, cfg.tint[0], cfg.tint[1], cfg.tint[2]);
     gl.uniform2f(U.u_mouse, .5, .45);
     gl.uniform2f(U.u_img, 1, 1);

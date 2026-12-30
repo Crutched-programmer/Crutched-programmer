@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
 :root {
   --black: #000000;
   --mint: #A8E6CF;
@@ -243,8 +245,8 @@ html[data-theme="light"] .film-frame {
 .section-home::before {
   z-index: -2;
   background: var(--hero-cat) 76% center / cover no-repeat;
-  filter: grayscale(1) contrast(1.1) brightness(.52);
-  opacity: .62;
+  filter: grayscale(1) contrast(1.08) brightness(.78);
+  opacity: .8;
 }
 
 .section-home::after {
@@ -1119,6 +1121,276 @@ footer {
   text-transform: uppercase;
   opacity: .5;
   white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .vinyl-stage { grid-template-columns: 1fr; }
+  .vinyl-stack { margin-right: 0; margin-bottom: 2.4rem; }
+  .vinyl-stack:hover .vinyl,
+  .vinyl-stack:focus-within .vinyl {
+    transform:
+      translate(calc(var(--i) * 22px), calc(var(--i) * 16px))
+      rotate(calc(var(--i) * 13deg - 9deg));
+  }
+}
+
+/* ═══════════════ CARTRIDGE CONSOLE (Host-it) ═══════════════ */
+.console-rig {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 1.5rem;
+}
+
+.crt-monitor {
+  border: 1px solid currentColor;
+  background: var(--black);
+  padding: 10px;
+}
+
+.crt-screen {
+  position: relative;
+  min-height: 190px;
+  padding: 1rem 1.1rem 1.2rem;
+  overflow: hidden;
+  background: #120b06;
+  color: var(--peach);
+  font-family: "VT323", "Courier New", monospace;
+  text-shadow: 0 0 6px rgba(255, 211, 182, .55);
+}
+
+.crt-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: .95rem;
+  letter-spacing: .08em;
+  opacity: .7;
+}
+
+.crt-title {
+  margin: .5rem 0 .4rem;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.crt-desc {
+  max-width: 70ch;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  opacity: .92;
+}
+
+.crt-foot {
+  margin-top: .8rem;
+  font-size: .95rem;
+  letter-spacing: .08em;
+  opacity: .6;
+}
+
+.crt-scan,
+.oled-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px);
+}
+
+.crt-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, .5) 100%);
+}
+
+.console-slot {
+  margin-top: 10px;
+  border: 1px dashed currentColor;
+  padding: .7rem 1rem;
+  font: 600 .62rem/1 "Courier New", Consolas, monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  opacity: .75;
+  transition: background-color .15s ease, opacity .15s ease, border-color .15s ease;
+}
+
+.console-slot.hover,
+.vinyl-slot.hover {
+  background: var(--accent);
+  color: var(--black);
+  opacity: 1;
+  border-style: solid;
+}
+
+.cart-shelf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: .9rem;
+  border: 1px solid currentColor;
+  background: rgba(0, 0, 0, .35);
+}
+
+.cartridge {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  border: 1px solid currentColor;
+  background: var(--black);
+  color: inherit;
+  padding: .5rem .7rem .5rem .5rem;
+  cursor: grab;
+  font: 600 .62rem/1 "Courier New", Consolas, monospace;
+  letter-spacing: .04em;
+  transition: transform .12s ease, background-color .12s ease, color .12s ease, box-shadow .12s ease;
+}
+
+.cartridge:hover,
+.cartridge:focus-visible,
+.cartridge.active {
+  background: var(--accent);
+  color: var(--black);
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, .5);
+}
+
+.cartridge:active { cursor: grabbing; }
+
+.cart-tab {
+  width: 10px;
+  height: 16px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.t-files { background: #7fd1c0; }
+.t-web   { background: #9ec5ff; }
+.t-net   { background: #ffd3b6; }
+.t-sys   { background: #dcedc1; }
+.t-sync  { background: #b8a7e8; }
+.t-audio { background: #ffaaa5; }
+.t-pow   { background: #f2e05a; }
+.t-photo { background: #e8a7c8; }
+.t-more  { background: #555; }
+
+.cart-more { border-style: dashed; }
+
+/* ═══════════════ VINYL DECK (music) ═══════════════ */
+.vinyl-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.vinyl-deck {
+  border: 1px solid currentColor;
+  background: var(--black);
+}
+
+.oled {
+  position: relative;
+  margin: 10px;
+  padding: .9rem 1rem 1.1rem;
+  min-height: 148px;
+  overflow: hidden;
+  background: #04110c;
+  color: #7dffb0;
+  font-family: "VT323", "Courier New", monospace;
+  text-shadow: 0 0 7px rgba(125, 255, 176, .6);
+}
+
+.oled-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: .95rem;
+  letter-spacing: .08em;
+  opacity: .7;
+}
+
+.oled-title {
+  margin: .45rem 0 .3rem;
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.oled-sub {
+  font-size: 1.1rem;
+  letter-spacing: .06em;
+  opacity: .85;
+}
+
+.oled-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 26px;
+  margin-top: .8rem;
+}
+
+.oled-eq i {
+  width: 7px;
+  background: #7dffb0;
+  box-shadow: 0 0 5px rgba(125, 255, 176, .6);
+  animation: eq 1s ease-in-out infinite alternate;
+}
+
+.oled-eq i:nth-child(3n)   { animation-delay: .15s; height: 40%; }
+.oled-eq i:nth-child(3n+1) { animation-delay: .35s; height: 75%; }
+.oled-eq i:nth-child(4n)   { animation-delay: .55s; height: 55%; }
+.oled-eq i { height: 90%; }
+
+@keyframes eq {
+  from { transform: scaleY(.25); }
+  to   { transform: scaleY(1); }
+}
+
+.oled-eq i { transform-origin: bottom; }
+
+.vinyl-slot {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 10px 10px;
+  border: 1px dashed currentColor;
+  padding: .8rem 1rem;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.vinyl-spin {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle, var(--coral) 0 34%, transparent 34.5%),
+    repeating-radial-gradient(circle at 50% 50%, #0b0b0b 0 2px, #1a1a1a 2px 4px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+  animation: spin 2.2s linear infinite;
+}
+
+.vinyl-spin span {
+  font: 700 .8rem/1 "Courier New", Consolas, monospace;
+  color: var(--black);
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.slot-hint {
+  font: 600 .62rem/1.4 "Courier New", Consolas, monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  opacity: .7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oled-eq i { animation: none; height: 60%; }
+  .vinyl-spin { animation: none; }
 }
 
 @media (max-width: 900px) {
