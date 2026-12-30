@@ -90,6 +90,9 @@ const wireDrop = (slot, onDrop) => {
   });
 };
 
+// First interaction dims the how-to hints
+const markUsed = id => document.getElementById(id)?.classList.add('used');
+
 // Project console: each cartridge IS a project. Drop one into
 // the slot (or the TV itself) and its original card is cloned
 // from the hidden vault onto the screen.
@@ -125,11 +128,11 @@ const wireDrop = (slot, onDrop) => {
     shelf.appendChild(b);
     carts.push(b);
     b.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', String(i)));
-    b.addEventListener('click', () => load(i));
+    b.addEventListener('click', () => { markUsed('cart-hint'); load(i); });
   });
 
-  wireDrop(document.getElementById('console-slot'), i => load(+i));
-  wireDrop(screen, i => load(+i)); // dropping on the TV itself counts too
+  wireDrop(document.getElementById('console-slot'), i => { markUsed('cart-hint'); load(+i); });
+  wireDrop(screen, i => { markUsed('cart-hint'); load(+i); }); // dropping on the TV itself counts too
   load(0);
 })();
 
@@ -159,12 +162,12 @@ const wireDrop = (slot, onDrop) => {
 
   discs.forEach((d, i) => {
     d.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', String(i)));
-    d.addEventListener('click', () => play(d));
+    d.addEventListener('click', () => { markUsed('disc-hint'); play(d); });
   });
-  wireDrop(slot, i => { const d = discs[+i]; if (d) play(d); });
+  wireDrop(slot, i => { const d = discs[+i]; if (d) { markUsed('disc-hint'); play(d); } });
   deck.addEventListener('drop', e => {   // dropping anywhere on the deck counts
     const d = discs[+e.dataTransfer.getData('text/plain')];
-    if (d) play(d);
+    if (d) { markUsed('disc-hint'); play(d); }
   });
   slot.addEventListener('click', () => {
     const active = document.querySelector('.vinyl.active');

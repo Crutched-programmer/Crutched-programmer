@@ -426,6 +426,26 @@ html[data-theme="light"] .theme-toggle:focus-visible {
   color: var(--active-accent);
 }
 
+/* The console/deck hardware is black in both themes — keep its
+   labels readable instead of inheriting the dark section text */
+html[data-theme="light"] .cart-shelf { background: var(--black); }
+
+html[data-theme="light"] .console-slot,
+html[data-theme="light"] .vinyl-slot,
+html[data-theme="light"] .slot-hint,
+html[data-theme="light"] .cartridge {
+  color: var(--peach);
+}
+
+/* ...but their highlighted states still flip to accent-on-dark text */
+html[data-theme="light"] .console-slot.hover,
+html[data-theme="light"] .vinyl-slot.hover,
+html[data-theme="light"] .cartridge:hover,
+html[data-theme="light"] .cartridge:focus-visible,
+html[data-theme="light"] .cartridge.active {
+  color: var(--black);
+}
+
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1135,6 +1155,35 @@ footer {
 }
 
 /* ═══════════════ PROJECT CONSOLE (cartridges + CRUTCHED-TV) ═══════════════ */
+.rig-hint {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin: 1.5rem 0 .8rem;
+  font: 600 .68rem/1.4 "Courier New", Consolas, monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: .85;
+  transition: opacity .6s ease;
+}
+
+.hint-arrow {
+  display: inline-block;
+  animation: hint-nudge 1.4s ease-in-out infinite;
+}
+
+@keyframes hint-nudge {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(6px); }
+}
+
+.rig-hint.used { opacity: .3; }
+.rig-hint.used .hint-arrow { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hint-arrow { animation: none; }
+}
+
 .console-rig {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(240px, .6fr);
