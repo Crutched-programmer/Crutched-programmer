@@ -1134,12 +1134,17 @@ footer {
   }
 }
 
-/* ═══════════════ CARTRIDGE CONSOLE (Host-it) ═══════════════ */
+/* ═══════════════ PROJECT CONSOLE (cartridges + CRUTCHED-TV) ═══════════════ */
 .console-rig {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(240px, .6fr);
+  align-items: start;
   gap: 14px;
   margin-top: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .console-rig { grid-template-columns: minmax(0, 1fr); }
 }
 
 .crt-monitor {
@@ -1148,15 +1153,17 @@ footer {
   padding: 10px;
 }
 
+/* Same phosphor-green OLED look as the vinyl player */
 .crt-screen {
   position: relative;
-  min-height: 190px;
+  min-height: 260px;
+  max-height: 72vh;
   padding: 1rem 1.1rem 1.2rem;
-  overflow: hidden;
-  background: #120b06;
-  color: var(--peach);
+  overflow-y: auto;
+  background: #04110c;
+  color: #7dffb0;
   font-family: "VT323", "Courier New", monospace;
-  text-shadow: 0 0 6px rgba(255, 211, 182, .55);
+  text-shadow: 0 0 7px rgba(125, 255, 176, .6);
 }
 
 .crt-head {
@@ -1164,28 +1171,40 @@ footer {
   justify-content: space-between;
   font-size: .95rem;
   letter-spacing: .08em;
-  opacity: .7;
+  color: #baf5cf;
+  opacity: .8;
 }
 
-.crt-title {
-  margin: .5rem 0 .4rem;
-  font-size: clamp(1.6rem, 3vw, 2.3rem);
-  line-height: 1;
-  text-transform: uppercase;
+/* The cloned project card rendered inside the TV */
+#tv-screen {
+  --accent: #7dffb0;
 }
 
-.crt-desc {
-  max-width: 70ch;
-  font-size: 1.25rem;
-  line-height: 1.35;
-  opacity: .92;
+#tv-card-slot .project-card {
+  margin: .8rem 0 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(125, 255, 176, .45);
+  background: rgba(0, 0, 0, .55);
+  box-shadow: none;
 }
 
-.crt-foot {
-  margin-top: .8rem;
-  font-size: .95rem;
-  letter-spacing: .08em;
-  opacity: .6;
+#tv-card-slot .project-card,
+#tv-card-slot .project-card * {
+  font-family: "VT323", "Courier New", monospace;
+  color: #baf5cf;
+  text-shadow: none;
+}
+
+#tv-card-slot .project-card h3 {
+  color: #7dffb0;
+}
+
+#tv-card-slot .project-card a {
+  color: #7dffb0;
+}
+
+#tv-card-slot .project-card:empty {
+  display: none;
 }
 
 .crt-scan,
@@ -1221,6 +1240,12 @@ footer {
   color: var(--black);
   opacity: 1;
   border-style: solid;
+}
+
+/* The TV highlights without swamping the loaded card */
+.crt-screen.hover {
+  background: #0a2a1c;
+  box-shadow: 0 0 0 2px #7dffb0;
 }
 
 .cart-shelf {

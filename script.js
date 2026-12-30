@@ -90,34 +90,47 @@ const wireDrop = (slot, onDrop) => {
   });
 };
 
-// Host-it console: cartridges -> CRT monitor
+// Project console: each cartridge IS a project. Drop one into
+// the slot (or the TV itself) and its original card is cloned
+// from the hidden vault onto the screen.
 (() => {
-  const slot = document.getElementById('console-slot');
-  if (!slot) return;
+  const vault = document.getElementById('project-vault');
+  const slotEl = document.getElementById('tv-card-slot');
+  if (!vault || !slotEl) return;
 
-  const cat = document.getElementById('crt-cat');
-  const name = document.getElementById('crt-name');
-  const desc = document.getElementById('crt-desc');
-  const foot = document.getElementById('crt-foot');
-  const carts = [...document.querySelectorAll('.cartridge')];
+  const cards = [...vault.querySelectorAll('.project-card')];
+  const shelf = document.getElementById('cart-shelf');
+  const catEl = document.getElementById('tv-cat');
+  const screen = document.getElementById('tv-screen');
+  const tabColors = ['#7fd1c0', '#9ec5ff', '#ffd3b6', '#dcedc1', '#b8a7e8', '#ffaaa5', '#f2e05a', '#e8a7c8'];
+  let carts = [];
 
-  const load = c => {
-    cat.textContent = c.dataset.cat;
-    name.textContent = c.dataset.name.toUpperCase();
-    desc.textContent = c.dataset.desc;
-    foot.textContent = 'HOST-IT CARTRIDGE · INSERTED ✓';
-    carts.forEach(x => x.classList.toggle('active', x === c));
+  const load = i => {
+    const card = cards[i];
+    if (!card) return;
+    slotEl.innerHTML = '';
+    slotEl.appendChild(card.cloneNode(true));
+    const meta = card.querySelector('.project-meta span');
+    if (catEl && meta) catEl.textContent = meta.textContent.toUpperCase();
+    carts.forEach((c, x) => c.classList.toggle('active', x === i));
   };
 
-  carts.forEach((c, i) => {
-    c.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', String(i)));
-    c.addEventListener('click', () => load(c));
+  cards.forEach((card, i) => {
+    if (!shelf) return;
+    const name = card.querySelector('h3');
+    const b = document.createElement('button');
+    b.className = 'cartridge';
+    b.draggable = true;
+    b.innerHTML = `<span class="cart-tab" style="background:${tabColors[i % tabColors.length]}"></span><b>${name ? name.textContent : '???'}</b>`;
+    shelf.appendChild(b);
+    carts.push(b);
+    b.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', String(i)));
+    b.addEventListener('click', () => load(i));
   });
-  wireDrop(slot, i => { const c = carts[+i]; if (c) load(c); });
-  slot.addEventListener('click', () => {
-    const active = document.querySelector('.cartridge.active');
-    if (active) load(active);
-  });
+
+  wireDrop(document.getElementById('console-slot'), i => load(+i));
+  wireDrop(screen, i => load(+i)); // dropping on the TV itself counts too
+  load(0);
 })();
 
 // Vinyl deck: discs -> slot, pixel OLED shows the song info
